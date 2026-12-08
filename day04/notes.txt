@@ -1,0 +1,11 @@
+const h1=React.createElement=( tag name  , attributes , childrens )
+const h1=React.createElement('h1' , {id:"sarthak"} , "HELLOOO WORLD FROM REACT!!");   //third parameter can be another react elements(childrens)
+const root=ReactDOM.createRoot(document.getElementById('root') );
+root.render(h1);
+
+
+
+~ h1 is not an HTML element but it is an react element (JS object);
+~ render method converts react element into HTML element and attaches it into root
+~ prev content inside root is overwritten by react
+~ only affects the root not elements outside that

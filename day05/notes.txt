@@ -1,0 +1,26 @@
+~ npm does not stand for node package manager but it manages packages
+~ bundlers=parcel , webpac , vite
+~ npm i -D parcel (devDependency )   devDependencies(used in dev phase only) and normal dependencies (used in production phase also)
+~ package.json stores approx version of dependencies whereas package-lock.json stores all the exact versions
+~ transative dependencies =>  package =>its dependencies=>its own dependencies=>........
+~ npx parcel index.html   npx means execute an package
+
+
+~ parcel =>{  parcel is BEASTT 🚀🚀 it makes the app fasttt
+    -dev Build
+    -local server
+    -HMR(hot module replacement) : automatically refreshes our page !   (uses an file watching algorithm to track changes )  also does caching 
+    -image optimization compresss minification
+    -bundling 
+    -consistent hashing
+    -code splitting
+    -differential bundling (works on old browsers also)
+    -diagnostics better error suggestions
+    -https
+    -tree shaking- remove unused code for you
+    -differnent bundles for dev and production
+}
+
+
+~ npx parcel build index.html  (generating production build)
+~ dist and parcel cache can be regenerated when we build 

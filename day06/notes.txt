@@ -1,0 +1,24 @@
+~ write "browserslist":["last 2 Chrome versions"  ]    in package.json to tell in which browsers it should work anywayyyyy
+~  write scripts for repetative commands  "scripts": {
+    "start":"parcel index.html",
+    "build":"parcel build index.html",
+~ scripts can be runned by `npm run scriptName`    
+~ npm start==== npm run start (reserved words by npm)
+z
+
+
+
+
+!! const jsxelement =<h1>this is an jsx heading</h1>
+~ JSX IS A JAVASCRIPT SYTNTAX  which makes creating react elements easier
+~ jsx is not html inside javascript ; it is an html like syntax ; it just looks like html
+~ jsx code is transpiled(converted into some other code that browsers understand ) before it reaches js engine  
+~ this transpiling is done by parcel with the help of Babel package 
+~ jsx code is transpiled into react.createElement (using babel)=> makes react element (js object)=>when rendered gets converted into html element 
+
+
+!! components
+~two types => {class based components  , function based components}
+~function based components-> js function which  which returns react component {some jsx code}  (new way )  start component name which capital letter(conventn)
+~ component composition : aading one componentin another component
+~ while rendering : <componentName/>

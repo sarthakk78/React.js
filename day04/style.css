@@ -1,0 +1,15 @@
+#parent{
+    color: red;
+    background-color: rgb(230, 24, 58);
+    border: 1px solid black;
+}
+#child{
+    color: blue;
+    background-color: blue;
+     border: 1px solid black;
+}
+
+h1{
+  background-color: orange;
+   border: 1px solid black;
+}

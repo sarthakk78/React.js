@@ -1,0 +1,11 @@
+10
+82C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist\day04.8cb7785e.css134412051222395168 0
+65C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\App.js134411340964695365 0
+63C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist134412051222506772 1
+69C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\index.html134411332177529890 0
+85C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist\day04.7fc4911e.js.map134412051222495737 0
+81C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist\day04.7fc4911e.js134412051222395168 0
+68C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\notes.txt134411753008805869 0
+68C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\style.css134411341494816163 0
+86C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist\day04.8cb7785e.css.map134412051222495737 0
+74C:\Users\sarthak ahire\OneDrive\Desktop\webDev\react\day04\dist\index.html134412051222375060 0
