@@ -1,0 +1,28 @@
+~ only one default export in one file 
+~ react is fast because it does fast DOM manipulations 
+
+
+<button className="filter-btn" onClick={()=>{
+            console.log("mara reee")
+          }}> Top Rated Restaurants </button>
+
+
+
+          button handlerrr
+
+
+          
+--------------------------------------React   HOOKSSSSS ---------------------
+
+
+~ state variable 
+~ react hook==> A normal javascript utility functions written by facebook developers
+~ two imp hooks =>
+
+
+   i)useState()   =>gives super powerful react variables 
+       const [stateVariable]=useState();
+
+
+
+   ii)useEffect()  

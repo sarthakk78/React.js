@@ -18,7 +18,8 @@ z
 
 
 !! components
-~two types => {class based components  , function based components}
-~function based components-> js function which  which returns react component {some jsx code}  (new way )  start component name which capital letter(conventn)
+~ two types => {class based components  , function based components}
+~ function based components-> js function   which returns react component {some jsx code}  (new way )  start component name which capital letter(conventn)
 ~ component composition : aading one componentin another component
-~ while rendering : <componentName/>
+~ while injecting react functional component : <componentName/>
+~ while injecting react element  : {elementName}

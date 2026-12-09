@@ -1,0 +1,8 @@
+
+
+~inline css can also be wriiten in jsx in tag give style="js object"
+~ <div style ="StyleObject">       </div>
+
+
+~ passing an prop to a fn ==> passing arguments to an function!
+~ confict driven ui => ui is driven by data which comes from backend APIs (Ex.  diff ui for diff cities  )
