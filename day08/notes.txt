@@ -21,8 +21,29 @@
 
 
    i)useState()   =>gives super powerful react variables 
-       const [stateVariable]=useState();
+       const [stateVariable ,setStateVariable]=useState();               // useState de-structuring on the flyyyyy
+       -as soon as data layer updates , ui layer updates by re-rendering  
+
+⭐⭐⭐⭐⭐ K3B
+ Reconcilation algorithm(aka react fiber)=>
+      ~ It enhances the reconciliation algorithm by breaking rendering into smaller, prioritized tasks.
+      ~ virtual DOM = js representation of actual DOM (normal js object)
+      ~ diff algo => React’s diffing algorithm is part of its reconciliation process — the internal mechanism that updates the UI when state or props change. Instead of updating the real DOM directly, React:
+          i)Creates a new Virtual DOM tree.
+          ii)Compares it with the previous Virtual DOM.
+          iii)Determines the minimal set of changes.
+          iv)Applies only those changes to the real DOM
 
 
+   this algo is called when state variable changes 
+   this algo is called by setStateVariable
 
-   ii)useEffect()  
+
+   ii)useEffect(()=>{
+    callback fn                   => syntaxxxx 
+   },[dependencies]) 
+
+   callback fn will be called after rendering the component (component in which useEffect is written (called))
+
+
+   

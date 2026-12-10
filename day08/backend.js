@@ -1,3 +1,8 @@
+const express=require("express");
+const app=express();
+const cors = require("cors");
+app.use(cors()); // Add this before your routes
+
 const resList=[
     {
       "id": 1,
@@ -24,7 +29,7 @@ const resList=[
         "Mughlai"
       ],
       "price": "$$",
-      "rating": 4.8,
+      "rating": 3.8,
       "reviewCount": 518,
       "deliveryTime": "30-40 min",
       "address": "45 Civil Lines, Nagpur, MH",
@@ -40,7 +45,7 @@ const resList=[
         "Sushi"
       ],
       "price": "$$$",
-      "rating": 4.7,
+      "rating": 4.4,
       "reviewCount": 215,
       "deliveryTime": "35-45 min",
       "address": "88 Dharampeth Extension, Nagpur, MH",
@@ -112,38 +117,8 @@ const resList=[
       "isOpen": true,
       "featuredDish": "Grilled Lemon Herb Pomfret"
     },
-    {
-      "id": 8,
-      "name": "Burger & Barrel",
-      "img": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
-      "cuisine": [
-        "American",
-        "Burgers"
-      ],
-      "price": "$$",
-      "rating": 4.4,
-      "reviewCount": 395,
-      "deliveryTime": "25-35 min",
-      "address": "56 Shankarnagar, Nagpur, MH",
-      "isOpen": true,
-      "featuredDish": "Double Smoked Cheddar Smashburger"
-    },
-    {
-      "id": 9,
-      "name": "Dakshin Delights",
-      "img": "https://images.unsplash.com/photo-1630383249896-424e482df921?w=800",
-      "cuisine": [
-        "South Indian",
-        "Vegetarian"
-      ],
-      "price": "$",
-      "rating": 4.7,
-      "reviewCount": 620,
-      "deliveryTime": "15-25 min",
-      "address": "210 Pratap Nagar, Nagpur, MH",
-      "isOpen": true,
-      "featuredDish": "Mysore Masala Dosa"
-    },
+    
+    
     {
       "id": 10,
       "name": "Bangkok Street Kitchen",
@@ -196,4 +171,11 @@ const resList=[
   ];
 
 
-  export default resList;
+app.get("/SastaSwiggy/getRestaurants", (req, res) => {
+  console.log("Request received for restaurants");
+  res.json(resList);
+});
+
+app.listen(8080 , ()=>{
+    console.log("Listening on port 8080");
+})

@@ -1,66 +1,86 @@
 import RestaurantCard from '../components/RestaurantCard.js';
-import resList from '../../utils/Restaurants.js';
-import {useState} from 'react';
+import ShimmerRestaurantCard  from '../components/shimmerRestaurantCard.js';
+import { useEffect, useState } from 'react';
 
 
 
 
 
 
-const Body=()=>{
+const Body = () => {
 
-  const [listOfRestaurants , setListOfRestaurant]=useState([
-     {
-      "id": 1,
-      "name": "The Rustic Olive",
-      "img": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
-      "cuisine": [
-        "Italian",
-        "Mediterranean"
-      ],
-      "price": "$$",
-      "rating": 4.6,
-      "reviewCount": 342,
-      "deliveryTime": "25-35 min",
-      "address": "124 MG Road, Nagpur, MH",
-      "isOpen": true,
-      "featuredDish": "Truffle Mushroom Risotto"
-    },
-     {
-      "id": 2,
-      "name": "The Rustic Olive",
-      "img": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
-      "cuisine": [
-        "Italian",
-        "Mediterranean"
-      ],
-      "price": "$$",
-      "rating": 4,
-      "reviewCount": 342,
-      "deliveryTime": "25-35 min",
-      "address": "124 MG Road, Nagpur, MH",
-      "isOpen": true,
-      "featuredDish": "Truffle Mushroom Risotto"
+  const [listOfRestaurants, setListOfRestaurant] = useState([]);
+
+useEffect(()=>{
+  fetchData()
+  },[]
+)
+
+  const fetchData = async () => {
+    const response = await fetch("http://localhost:8080/SastaSwiggy/getRestaurants");
+    const json = await response.json();
+   setListOfRestaurant(json);
+  }
+
+ 
+
+    if(listOfRestaurants.length===0){                   //conditiional rendering
+      return (<div className="body">
+      <div className="filter">
+       
+        <button className="filter-btn" > </button>
+
+      </div>
+      <div className="res-container">
+        {                        
+         <><ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         <ShimmerRestaurantCard />
+         </>
+                   
+        }
+      </div>
+    </div>);
     }
-  ])
-    return (
-       <div className="body">
-        <div className="filter">
-          <button className="filter-btn" onClick={()=>{
-            const filteredList=listOfRestaurants.filter(
-              (res)=>res.rating>4 );
-            setListOfRestaurant(filteredList )
-            // setListOfRestaurant([]);
-           
-          }}> Top Rated Restaurants </button>
+
+
+
+  return (
+    <div className="body">
+      <div className="filter">
+         <div className="search">
+          <input type="text"  placeholder="Search your favourite Restaurants" className="search-box" />
+          <button className="btn2" onClick={()=>{
+
+          }}>Search</button>
         </div>
-        <div className="res-container">
-          { listOfRestaurants.map((res)=>(
-            <RestaurantCard  key={res.id} resData={res} />
-          ))}
-        </div>
-       </div>
-    )
+        <button className="filter-btn" onClick={() => {
+          const filteredList = listOfRestaurants.filter(
+            (res) => res.rating > 4.5);
+          setListOfRestaurant(filteredList)
+        }}> Top Rated Restaurants </button>
+
+      </div>
+      <div className="res-container">
+        {listOfRestaurants.map((res) => (
+          <RestaurantCard key={res.id} resData={res} />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 
