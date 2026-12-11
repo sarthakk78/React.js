@@ -1,0 +1,16 @@
+
+
+   ii)useEffect(()=>{
+    callback fn                   => syntaxxxx 
+   },[dependencies]) 
+
+   -callback fn will be called after rendering the component (component in which useEffect is written (called))
+   - if no dependencies array then useEffect is called on every rendering
+   - if dependencies array is empty => [] then useEffectis called on only initial (first)renderrr (just  once)
+   - if the dependencies array is present and it is not empty then useEffect is called when dependency  changes
+
+
+
+     react-router-dom
+
+   

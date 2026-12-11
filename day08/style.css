@@ -243,7 +243,7 @@ body {
 }
 
 .shimmer-res-card{
-  background-color: rgba(137, 133, 133, 0.766);
+  background-color: rgba(137, 133, 133, 0.118);
    position: relative;
   display: flex;
   flex-direction: column;

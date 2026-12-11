@@ -10,6 +10,8 @@ import { useEffect, useState } from 'react';
 const Body = () => {
 
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
+  const [filteredRestaurant, setFilteredRestaurant] = useState([]);
+  const [searchText, setSearchText] = useState("");
 
 useEffect(()=>{
   fetchData()
@@ -18,13 +20,17 @@ useEffect(()=>{
 
   const fetchData = async () => {
     const response = await fetch("http://localhost:8080/SastaSwiggy/getRestaurants");
-    const json = await response.json();
-   setListOfRestaurant(json);
+    let jsonData = await response.json();
+    console.log(jsonData);
+   setListOfRestaurant(jsonData);
+   setFilteredRestaurant(jsonData);
+   
+  
   }
 
  
 
-    if(listOfRestaurants.length===0){                   //conditiional rendering
+    if(filteredRestaurant.length===0){                   //conditiional rendering
       return (<div className="body">
       <div className="filter">
        
@@ -62,20 +68,26 @@ useEffect(()=>{
     <div className="body">
       <div className="filter">
          <div className="search">
-          <input type="text"  placeholder="Search your favourite Restaurants" className="search-box" />
+          <input type="text"  placeholder="Search your favourite Restaurants" className="search-box" value={searchText} onChange={(e)=>{
+            setSearchText(e.target.value);
+          }} />
+          
           <button className="btn2" onClick={()=>{
+            const  filteredList=listOfRestaurants.filter(
+              (res)=>       res.name.toLowerCase().includes(searchText.toLowerCase())  )
+            setFilteredRestaurant(filteredList);
 
           }}>Search</button>
         </div>
         <button className="filter-btn" onClick={() => {
           const filteredList = listOfRestaurants.filter(
             (res) => res.rating > 4.5);
-          setListOfRestaurant(filteredList)
+          setFilteredRestaurant(filteredList)
         }}> Top Rated Restaurants </button>
 
       </div>
       <div className="res-container">
-        {listOfRestaurants.map((res) => (
+        {filteredRestaurant.map((res) => (
           <RestaurantCard key={res.id} resData={res} />
         ))}
       </div>
