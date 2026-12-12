@@ -2,41 +2,55 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import Header from './components/Header.js';
 import Body from './components/Body.js';
-import About from './components/About.js';
+import ResMenu from './components/ResMenu.js';
+
 import About from './components/About.js';
 import Contact from './components/Contact.js';
 import Error from './components/Error.js';
-import {createBrowserRouter , RouterProvider} from 'react-router-dom';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
 
- const AppLayout = () => {
+const AppLayout = () => {
     return (
         <div className='app'>
             <Header />
-            <Body />
+            <Outlet/>
+            {/* <Body /> */}
         </div>
     )
 }
 
-const appRouter=createBrowserRouter([
+const appRouter = createBrowserRouter([
     {
-        path:"/",
-        element:<AppLayout/>,
-        errorElement:<Error/>
+        path: "/",
+        element: <AppLayout />,
+        children: [
+           {
+            path: "/",
+            element: <Body />,
+        },
+
+         {
+            path: "/about",
+            element: <About />,
+        }
+            ,
+        {
+            path: "/contact",
+            element: <Contact />
+        },
+        {
+            path: "/restaurants/:id",
+            element: <ResMenu/>
+        },
+      ],
+        errorElement: <Error />
     },
-    {
-        path:"/about",
-        element:<About/>,
-    },
-    { 
-        path:"/contact",
-        element:<Contact/>
-    },
-   
+
 ]);
 
 
-const root = ReactDOM.createRoot(document.getElementById('root')); 
-root.render(<RouterProvider  router={appRouter}/>);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<RouterProvider router={appRouter} />);
 
 
 

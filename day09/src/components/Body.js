@@ -1,6 +1,7 @@
 import RestaurantCard from '../components/RestaurantCard.js';
 import ShimmerRestaurantCard  from '../components/shimmerRestaurantCard.js';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 
 
@@ -20,8 +21,7 @@ useEffect(()=>{
 
   const fetchData = async () => {
     const response = await fetch("http://localhost:8080/SastaSwiggy/getRestaurants");
-    let jsonData = await response.json();
-    console.log(jsonData);
+    const jsonData = await response.json();
    setListOfRestaurant(jsonData);
    setFilteredRestaurant(jsonData);
    
@@ -84,11 +84,13 @@ useEffect(()=>{
             (res) => res.rating > 4.5);
           setFilteredRestaurant(filteredList)
         }}> Top Rated Restaurants </button>
-
-      </div>
+ </div>
+     
       <div className="res-container">
         {filteredRestaurant.map((res) => (
-          <RestaurantCard key={res.id} resData={res} />
+           <Link key={res.id} to={`/restaurants/${res.id}`} className="res-link">
+      <RestaurantCard resData={res} />
+    </Link>
         ))}
       </div>
     </div>

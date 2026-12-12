@@ -1,10 +1,14 @@
+ import { useRouteError } from "react-router-dom";
+ 
  const Error=()=>{
+   const err=useRouteError();
     return(
 <main className="nf-page" role="main" aria-labelledby="nf-title">
     <div className="nf-bg-shape nf-bg-shape--1" aria-hidden="true"></div>
     <div className="nf-bg-shape nf-bg-shape--2" aria-hidden="true"></div>
 
     <section className="nf-card">
+  <h3>{err.status} :{ err.statusText}</h3>
      
       <div className="cat-stage" aria-hidden="true">
         <div className="cat-question">?</div>
