@@ -1,7 +1,9 @@
-import RestaurantCard from '../components/RestaurantCard.js';
-import ShimmerRestaurantCard  from '../components/shimmerRestaurantCard.js';
+import RestaurantCard from './RestaurantCard.js';
+import ShimmerRestaurantCard  from './shimmerRestaurantCard.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import useOnlineStatus from '../../utils/useOnlineStatus.js'
+import NoConnection from './noConnection.js'
 
 
 
@@ -27,7 +29,8 @@ useEffect(()=>{
    
   
   }
-
+  const onlineStatus=useOnlineStatus();
+  if(onlineStatus==false) return (<NoConnection/>)
  
 
     if(filteredRestaurant.length===0){                   //conditiional rendering

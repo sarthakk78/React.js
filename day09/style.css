@@ -1333,3 +1333,423 @@ height: 240px;
     border-top: 1px solid #f1f5f9;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Error no connection */
+
+.offline-container {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 5vw, 3rem);
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      justify-self: center;
+     
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==========================================================================
+       Status Pill Indicator
+       ========================================================================== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--status-offline-bg);
+      color: var(--status-offline);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: currentColor;
+      position: relative;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background-color: currentColor;
+      opacity: 0.4;
+      animation: pulseRing 2s infinite ease-out;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       Custom Pure-CSS Animated SVG Illustration (Disconnected Plug & Radar Rings)
+       ========================================================================== */
+    .illustration-wrapper {
+      position: relative;
+      width: 210px;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.25rem 0;
+    }
+
+    .illustration-glow {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
+      filter: blur(14px);
+      animation: ambientBreathe 4s ease-in-out infinite;
+    }
+
+    @keyframes ambientBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+
+    .plug-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    /* Left plug & right socket floating animations */
+    .plug-left {
+      animation: floatLeft 3.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .socket-right {
+      animation: floatRight 3.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .spark {
+      animation: sparkFlash 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .spark-delay {
+      animation-delay: 0.8s;
+    }
+
+    .radar-ring {
+      animation: radarPulse 3s ease-out infinite;
+      transform-origin: 110px 60px;
+    }
+
+    .radar-ring-delay {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes floatLeft {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-5px, -3px) rotate(-2deg); }
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(5px, 3px) rotate(2deg); }
+    }
+
+    @keyframes sparkFlash {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes radarPulse {
+      0% { opacity: 0.45; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(1.65); }
+    }
+
+    /* ==========================================================================
+       Typography & Headings
+       ========================================================================== */
+    .text-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       Pure CSS Interactive Retry Link/Button
+       ========================================================================== */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--accent-primary);
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+      transition: var(--transition-smooth);
+      min-height: 48px;
+      user-select: none;
+    }
+
+    .btn-retry:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px var(--accent-glow);
+    }
+
+    .btn-retry:hover .btn-icon {
+      transform: rotate(180deg);
+    }
+
+    .btn-retry:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 4px 12px -4px var(--accent-glow);
+    }
+
+    .btn-retry:focus-visible {
+      outline: 2px solid #a5b4fc;
+      outline-offset: 3px;
+    }
+
+    .btn-icon {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       Pure HTML & CSS Interactive Accordion (<details> / <summary>)
+       ========================================================================== */
+    .tips-accordion {
+      width: 100%;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: left;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      justify-self: center;
+      align-self: center;
+    }
+
+    .tips-accordion:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .tips-accordion[open] {
+      border-color: var(--border-glow);
+    }
+
+    .tips-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease;
+    }
+
+    /* Hide default browser disclosure triangle */
+    .tips-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tips-summary:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tips-summary:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: -2px;
+    }
+
+    .summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .summary-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+    }
+
+    .chevron-icon {
+      color: var(--text-secondary);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tips-accordion[open] .chevron-icon {
+      transform: rotate(180deg);
+      color: #a5b4fc;
+    }
+
+    .tips-body {
+      padding: 0 1.25rem 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+      animation: accordionReveal 0.3s ease-out;
+    }
+
+    @keyframes accordionReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tips-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      padding-top: 1rem;
+    }
+
+    .tips-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .tip-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(99, 102, 241, 0.14);
+      color: #818cf8;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    /* ==========================================================================
+       Error Code Footer Note
+       ========================================================================== */
+    .error-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Responsive Refinements
+       ========================================================================== */
+    @media (max-width: 480px) {
+      .offline-container {
+        padding: 1.5rem 1.25rem;
+        border-radius: 20px;
+      }
+
+      .btn-retry {
+        width: 100%;
+      }
+    }

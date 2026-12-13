@@ -12,5 +12,8 @@
 
 
      react-router-dom
-  ☠️☠️☠️☠️   dont nest usestate !!    do not use usestate inside if else /loops
+  ☠️☠️☠️☠️   dont nest useS tate !!    do not use usestate inside if else /loops
    
+
+
+   chunking/code splitting / lazy loading /dynamic bundling /on demand loading

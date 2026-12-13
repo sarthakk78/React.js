@@ -1,66 +1,22 @@
 import { useParams } from "react-router-dom";
-import { useEffect,  useState } from 'react';
-import ShimmerRestaurantCard  from '../components/shimmerRestaurantCard.js';
+// import { useEffect,  useState } from 'react';
+import ShimmerRestaurantCard  from './shimmerRestaurantCard.js';
+import useRestaurantMenu from '../../utils/useRestaurantMenu.js'
 
 
 
 const ResMenu=()=>{
-  const[menu , setMenu]=useState({})
+ 
   
   const {id}=useParams();
-    const fetchdata=async()=>{
-      const URL='http://localhost:8080/sastaswiggy/getRestaurants/'+id;
-      const res=await fetch(URL)
-      const data=await res.json();
-      setMenu(data);
-      
-    }
-    useEffect(()=>{
-      fetchdata();
-    } , [id])
+
+  const menu=useRestaurantMenu(id);
+  
     
     
     if(!menu) return <ShimmerRestaurantCard/>
     
     return (
-    //  <div className="menu-card">
-    //   <div className="menu-header">
-    //     <h3 className="menu-title">{menu.name}</h3>
-    //     <span className="menu-price">{menu.price}</span>
-    //   </div>
-
-    //   <div className="menu-meta">
-    //     <span className="menu-rating">★ {menu.rating}</span>
-    //     <span className="menu-reviews">({menu.reviewCount} reviews)</span>
-    //   </div>
-
-    //   {menu.dishes?.length > 0 && (
-    //     <div className="menu-dishes">
-    //       <p className="dishes-label">Popular Dishes:</p>
-    //       <ul className="dishes-list">
-    //         {menu.dishes.map((dish) => (
-    //           <li key={dish.id} className="dish-tag">
-    //             {dish.name}
-    //           </li>
-    //         ))}
-    //       </ul>
-    //     </div>
-    //   )}
-    // </div>
-          
-        
-
-
-
-
-
-
-
-
-
-
-
-
     <div className="menu-page">
       {/* Restaurant Hero Card */}
       <header className="res-hero">
