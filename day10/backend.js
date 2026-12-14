@@ -52,7 +52,7 @@ const resList = [
     reviewCount: 215,
     deliveryTime: "35-45 min",
     address: "88 Dharampeth Extension, Nagpur, MH",
-    isOpen: true,
+    isOpen: !true,
     featuredDish: "Dragon Roll Platter",
     dishes: [
       { id: 301, name: "Dragon Roll Platter", price: 540, category: "Sushi", isVeg: false, description: "Tempura prawn roll topped with sliced avocado, tobiko, and unagi glaze." },
@@ -128,7 +128,7 @@ const resList = [
     reviewCount: 164,
     deliveryTime: "40-50 min",
     address: "11 Ambazari Lake Road, Nagpur, MH",
-    isOpen: true,
+    isOpen: !true,
     featuredDish: "Grilled Lemon Herb Pomfret",
     dishes: [
       { id: 701, name: "Grilled Lemon Herb Pomfret", price: 520, category: "Mains", isVeg: false, description: "Whole silver pomfret marinated in garlic, herbs, and lemon butter, char-grilled." },
@@ -147,7 +147,7 @@ const resList = [
     reviewCount: 620,
     deliveryTime: "30-40 min",
     address: "18 Central Avenue, Nagpur, MH",
-    isOpen: true,
+    isOpen: false,
     featuredDish: "Authentic Saoji Mutton Thali",
     dishes: [
       { id: 801, name: "Authentic Saoji Mutton Thali", price: 440, category: "Thali", isVeg: false, description: "Fiery Nagpur-style spiced mutton curry served with bhakri, indrayani rice, and rassa." },
@@ -185,7 +185,7 @@ const resList = [
     reviewCount: 230,
     deliveryTime: "30-40 min",
     address: "94 Bajaj Nagar, Nagpur, MH",
-    isOpen: true,
+    isOpen: !true,
     featuredDish: "Pad Thai Noodles",
     dishes: [
       { id: 1001, name: "Pad Thai Noodles", price: 310, category: "Noodles", isVeg: true, description: "Stir-fried rice noodles with tofu, bean sprouts, crushed peanuts, and tamarind sauce." },
@@ -242,7 +242,7 @@ const resList = [
     reviewCount: 540,
     deliveryTime: "15-25 min",
     address: "102 Pratap Nagar, Nagpur, MH",
-    isOpen: true,
+    isOpen: !true,
     featuredDish: "Ghee Podi Masala Dosa",
     dishes: [
       { id: 1301, name: "Ghee Podi Masala Dosa", price: 150, category: "Dosa", isVeg: true, description: "Crispy fermented crepe roasted in pure ghee, dusted with spiced gun-powder and potato masala." },

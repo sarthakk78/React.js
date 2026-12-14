@@ -1,4 +1,4 @@
-import RestaurantCard from './RestaurantCard.js';
+import RestaurantCard  , {usePromoted} from './RestaurantCard.js';
 import ShimmerRestaurantCard  from './shimmerRestaurantCard.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -15,6 +15,8 @@ const Body = () => {
   const [listOfRestaurants, setListOfRestaurant] = useState([]);
   const [filteredRestaurant, setFilteredRestaurant] = useState([]);
   const [searchText, setSearchText] = useState("");
+
+  const OpenRes=usePromoted(RestaurantCard);
 
 useEffect(()=>{
   fetchData()
@@ -92,7 +94,8 @@ useEffect(()=>{
       <div className="res-container">
         {filteredRestaurant.map((res) => (
            <Link key={res.id} to={`/restaurants/${res.id}`} className="res-link">
-      <RestaurantCard resData={res} />
+            {res.isOpen ?   <OpenRes resData={res}/> :   <RestaurantCard resData={res} />}
+    
     </Link>
         ))}
       </div>

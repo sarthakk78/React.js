@@ -1757,3 +1757,15 @@ height: 240px;
         width: 100%;
       }
     }
+
+
+    .absolute{
+      position: absolute;
+      padding: 4px;
+      /* margin: 4px; */
+      border-radius: 6px;
+      z-index: 5;
+      background-color: rgb(13, 11, 66);
+      color: white;
+    }
+.absolute:hover {  }

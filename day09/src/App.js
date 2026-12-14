@@ -1,7 +1,7 @@
 import React from 'react';
-import {lazy , Suspense} from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import {lazy , Suspense} from 'react';
 
 import Header from './components/Header.js';
 import Body from './components/Body.js';

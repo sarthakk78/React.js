@@ -12,7 +12,7 @@
 
 
      react-router-dom
-  ☠️☠️☠️☠️   dont nest useS tate !!    do not use usestate inside if else /loops
+  ☠️☠️☠️☠️   dont nest useState !!    do not use useState inside if else /loops
    
 
 

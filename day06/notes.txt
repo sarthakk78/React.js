@@ -4,7 +4,7 @@
     "build":"parcel build index.html",
 ~ scripts can be runned by `npm run scriptName`    
 ~ npm start==== npm run start (reserved words by npm)
-z
+
 
 
 
@@ -20,6 +20,6 @@ z
 !! components
 ~ two types => {class based components  , function based components}
 ~ function based components-> js function   which returns react component {some jsx code}  (new way )  start component name which capital letter(conventn)
-~ component composition : aading one componentin another component
+~ component composition : adding one component in another component
 ~ while injecting react functional component : <componentName/>
 ~ while injecting react element  : {elementName}

@@ -14,4 +14,14 @@ const RestaurantCard=(props)=>{
     )
 }
 
+
+export const  usePromoted=(RestaurantCard)=>{
+     return (props)=> (
+        <div>
+            <div className="absolute"> Open </div>
+            <RestaurantCard {...props}/>
+        </div>
+     )
+}
+
 export default RestaurantCard;
