@@ -2,10 +2,14 @@ import { useParams } from "react-router-dom";
 // import { useEffect,  useState } from 'react';
 import ShimmerRestaurantCard  from './shimmerRestaurantCard.js';
 import useRestaurantMenu from '../../utils/useRestaurantMenu.js'
+import CartContext from "../../utils/CartContext.js";
+import { useContext } from "react";
 
 
 
 const ResMenu=()=>{
+
+    const {CartContext}=useContext(CartContext);
  
   
   const {id}=useParams();
@@ -100,6 +104,10 @@ const ResMenu=()=>{
                   type="button"
                   className="dish-card__add-btn"
                   disabled={!menu.isOpen}
+                  onClick={()=>{
+                       CartContext.push(dish.id);
+                       console.log(CartContext);
+                  }}
                 >
                   ADD +
                 </button>

@@ -7,3 +7,14 @@
 
 
  controlled component - state is managed by parent 
+
+
+ lifting the state up : when we have to childrens state or all siblings should be in sync 
+ props drilling passing the porops to child to its child to its child....
+ 
+ 
+ 
+ ~ context : a global place where all the data is kept and anybody canaccess it
+ createContext() =>>>>fn  & useContext()=>> hook
+
+ ~ when data is to be  used in multiple places then only use context

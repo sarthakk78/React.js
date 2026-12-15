@@ -9,6 +9,10 @@ import ResMenu from './components/ResMenu.js';
 import About from './components/About.js';
 import Contact from './components/Contact.js';
 import Error from './components/Error.js';
+import Xyz from './components/Xyz.js';
+import Cart from './components/Cart.js';
+
+
 
 
 const Grocery=lazy(()=>import("./components/Grocery.js"));
@@ -48,6 +52,14 @@ const appRouter = createBrowserRouter([
         {
             path: "/grocery",
             element: ( <Suspense fallback={<h3> loading.........</h3>}>   <Grocery/></Suspense>  ),
+        },
+        {
+            path: "/xyz",
+            element: <Xyz/>,
+        },
+        {
+            path: "/cart",
+            element: <Cart/>,
         },
       ],
         errorElement: <Error />

@@ -1768,4 +1768,25 @@ height: 240px;
       background-color: rgb(13, 11, 66);
       color: white;
     }
-.absolute:hover {  }
+
+
+    .mainclass{
+       
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.339);
+      width: 400px;
+      font-size: larger;
+      padding: 10px;text-align: center;
+      font-weight: 600;
+    }
+
+    .secmain{
+      cursor:pointer;
+      border:1px solid rgba(128, 128, 128, 0.109);
+      padding: 10px;
+      border-radius: 8px;
+      background-color: rgba(245, 245, 220, 0.257);
+      
+    }
